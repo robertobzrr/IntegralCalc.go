@@ -1,13 +1,18 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+)
 
 func main() {
 
-	var name string
+	scanner := bufio.NewScanner(os.Stdin)
 
 	fmt.Print("Digite seu nome: ")
-	fmt.Scan(&name)
+	scanner.Scan()
+	name := scanner.Text()
 
 	fmt.Println("Bem-vindo, ", name)
 
